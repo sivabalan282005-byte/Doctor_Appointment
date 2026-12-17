@@ -1,0 +1,37 @@
+/* full-width area under the top bar, with the form in the center */
+.auth-page {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* blurred healthcare background */
+.auth-page::before {
+  content: "";
+  position: absolute;
+  inset: -20px; /* a little extra, so the blurred edges don't show */
+  background:
+    linear-gradient(rgba(10, 40, 70, 0.55), rgba(10, 40, 70, 0.55)), /* dark tint */
+    url("/hospital-corridor.jpg") center / cover no-repeat,                 /* your image */
+    linear-gradient(135deg, #0d6efd, #20c997);                        /* used if no image */
+  filter: blur(6px);
+}
+
+/* the box */
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.auth-card-wide {
+  max-width: 650px;
+}
